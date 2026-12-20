@@ -1,6 +1,6 @@
 import type { ApiResponse, Pagination } from '@/types';
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api/v1';
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'https://nexora-backend-x7dv.onrender.com/api/v1';
 
 export class ApiError extends Error {
   constructor(
