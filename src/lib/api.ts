@@ -1,6 +1,11 @@
 import type { ApiResponse, Pagination } from '@/types';
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'https://nexora-backend-x7dv.onrender.com/api/v1';
+const BASE_URL = '/api/v1';
+
+function apiUrl(path: string) {
+  const origin = typeof window === 'undefined' ? 'http://localhost' : window.location.origin;
+  return new URL(`${BASE_URL}${path}`, origin);
+}
 
 export class ApiError extends Error {
   constructor(
@@ -29,7 +34,7 @@ interface RequestOptions {
 async function request<T>(path: string, options: RequestOptions = {}): Promise<{ data: T; pagination?: Pagination; message?: string }> {
   const { method = 'GET', body, query, signal } = options;
 
-  const url = new URL(`${BASE_URL}${path}`);
+  const url = apiUrl(path);
   if (query) {
     for (const [k, v] of Object.entries(query)) {
       if (v !== undefined && v !== '') url.searchParams.set(k, String(v));
@@ -89,7 +94,7 @@ export const api = {
 
 /** Download a CSV/text endpoint with auth cookies. */
 export async function downloadCsv(path: string, filename: string, query?: RequestOptions['query']) {
-  const url = new URL(`${BASE_URL}${path}`);
+  const url = apiUrl(path);
   if (query) for (const [k, v] of Object.entries(query)) if (v) url.searchParams.set(k, String(v));
   const res = await fetch(url.toString(), { credentials: 'include' });
   if (!res.ok) throw new ApiError('EXPORT_FAILED', 'Export failed', res.status);

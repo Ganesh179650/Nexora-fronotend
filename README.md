@@ -27,4 +27,4 @@ Cookie-based: backend sets HttpOnly `nexora_token` + readable `nexora_csrf`. The
 
 ## Deployment
 
-See `render.yaml` and root `docs/DEPLOYMENT.md`. `NEXT_PUBLIC_API_URL` is build-time inlined.
+See `render.yaml` and root `docs/DEPLOYMENT.md`. Browser API calls use the same-origin `/api/v1` path; Next.js rewrites those requests to `NEXT_PUBLIC_API_URL`. Set the backend URL before building.
