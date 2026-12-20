@@ -1,0 +1,332 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Aurora identity — deep petrol + violet, not default indigo */
+    --background: 226 55% 97%;        /* cool mist #F2F4FA */
+    --foreground: 229 45% 12%;        /* deep ink navy */
+    --card: 0 0% 100%;
+    --card-foreground: 229 45% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 229 45% 12%;
+    --primary: 174 82% 29%;           /* petrol teal #0B7A6E */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 174 65% 38%;         /* lighter teal #14857A */
+    --secondary-foreground: 0 0% 100%;
+    --accent: 262 82% 58%;            /* aurora violet #7C5CFC */
+    --accent-foreground: 0 0% 100%;
+    --muted: 226 45% 94%;
+    --muted-foreground: 222 18% 44%;
+    --border: 226 35% 89%;
+    --input: 226 35% 89%;
+    --ring: 174 82% 29%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 65% 36%;
+    --warning: 35 95% 44%;
+    --info: 199 89% 45%;
+    --radius: 0.75rem;
+    --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 20px rgb(15 23 42 / 0.06);
+    --shadow-popover: 0 12px 40px rgb(15 23 42 / 0.14);
+    --glass-bg: rgb(255 255 255 / 0.55);
+    --glass-border: rgb(255 255 255 / 0.65);
+  }
+
+  .dark {
+    --background: 230 60% 6%;         /* deep space navy #0A0E1C */
+    --foreground: 220 40% 96%;
+    --card: 230 48% 10%;
+    --card-foreground: 220 40% 96%;
+    --popover: 230 48% 12%;
+    --popover-foreground: 220 40% 96%;
+    --primary: 172 60% 50%;           /* glowing teal #2DD4BF */
+    --primary-foreground: 230 60% 8%;
+    --secondary: 172 50% 42%;
+    --secondary-foreground: 230 60% 8%;
+    --accent: 262 90% 74%;            /* soft aurora violet */
+    --accent-foreground: 230 60% 8%;
+    --muted: 230 40% 15%;
+    --muted-foreground: 220 20% 62%;
+    --border: 230 35% 20%;
+    --input: 230 35% 20%;
+    --ring: 172 60% 50%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 60% 50%;
+    --warning: 38 92% 55%;
+    --info: 199 89% 58%;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35), 0 6px 24px rgb(0 0 0 / 0.4);
+    --shadow-popover: 0 12px 40px rgb(0 0 0 / 0.55);
+    --glass-bg: rgb(255 255 255 / 0.06);
+    --glass-border: rgb(255 255 255 / 0.12);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@layer components {
+  /* Frosted-glass panel — use over aurora/gradient backgrounds */
+  .glass {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      0 8px 32px rgb(15 23 42 / 0.08);
+  }
+  .dark .glass {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      0 8px 32px rgb(0 0 0 / 0.35);
+  }
+  /* Stronger glass for floating surfaces (nav, drawers, popovers) */
+  .glass-strong {
+    background: rgb(255 255 255 / 0.72);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    box-shadow: 0 12px 48px rgb(15 23 42 / 0.14);
+  }
+  .dark .glass-strong {
+    background: rgb(10 14 28 / 0.72);
+    border-color: rgb(255 255 255 / 0.12);
+    box-shadow: 0 12px 48px rgb(0 0 0 / 0.5);
+  }
+  /* Aurora mesh — layered radial gradients (teal / violet / cyan) */
+  .aurora {
+    background-image:
+      radial-gradient(60rem 40rem at 15% -10%, rgb(20 184 166 / 0.16), transparent 60%),
+      radial-gradient(50rem 36rem at 85% -5%, rgb(124 92 252 / 0.14), transparent 60%),
+      radial-gradient(45rem 34rem at 50% 110%, rgb(34 211 238 / 0.10), transparent 60%);
+  }
+  .dark .aurora {
+    background-image:
+      radial-gradient(60rem 40rem at 15% -10%, rgb(20 184 166 / 0.14), transparent 60%),
+      radial-gradient(50rem 36rem at 85% -5%, rgb(139 92 246 / 0.16), transparent 60%),
+      radial-gradient(45rem 34rem at 50% 110%, rgb(34 211 238 / 0.10), transparent 60%);
+  }
+  /* Brand gradient — petrol teal → aurora violet */
+  .brand-gradient {
+    background-image: linear-gradient(125deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 45%, hsl(var(--accent)) 100%);
+  }
+
+  /* ---------- GlowCard: traveling border beam + blink + spotlight ---------- */
+  .glow-card {
+    position: relative;
+    border-radius: 16px;
+    background: rgb(255 255 255 / 0.06);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .glow-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--angle),
+      transparent 0 70%, #4f46e5 80%, #06b6d4 90%, #7c3aed 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: spin-beam 6s linear infinite;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .glow-card:hover::before,
+  .glow-card:focus-visible::before,
+  .glow-card:focus-within::before {
+    opacity: 1;
+    animation-duration: 3s;
+  }
+  .glow-card.blink::before {
+    animation: spin-beam 6s linear infinite, blink 2.4s ease-in-out infinite;
+  }
+  /* cursor spotlight (vars set from JS) */
+  .glow-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(255 255 255 / 0.09), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+  }
+  .glow-card:hover::after,
+  .glow-card:focus-visible::after,
+  .glow-card:focus-within::after {
+    opacity: 1;
+  }
+  .glow-card.glow-hover {
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .glow-card.glow-hover:hover,
+  .glow-card.glow-hover:focus-visible {
+    box-shadow: 0 0 24px rgb(99 102 241 / 0.25), 0 8px 32px rgb(0 0 0 / 0.35);
+    transform: translateY(-2px);
+  }
+  /* beam paused when off-screen or tab hidden */
+  .glow-card[data-beam='off']::before { animation-play-state: paused; }
+  /* static outline fallback (no @property support or >6 beams) */
+  .glow-card[data-beam='static']::before {
+    animation: none;
+    background: linear-gradient(140deg, #4f46e5, #06b6d4 55%, #7c3aed);
+    opacity: 0.55;
+  }
+  .glow-card[data-beam='static'].blink::before {
+    animation: blink 2.4s ease-in-out infinite;
+  }
+  /* no-JS / reduced-motion safety: static outline, no rotation */
+  @media (prefers-reduced-motion: reduce) {
+    .glow-card::before { animation: none !important; opacity: 0.55; }
+    .glow-card.blink::before { animation: blink 2.4s ease-in-out infinite !important; }
+  }
+
+  /* ---------- Click ripple ---------- */
+  .click-ripple {
+    position: fixed;
+    z-index: 9999;
+    width: 80px;
+    height: 80px;
+    margin: -40px 0 0 -40px;
+    border-radius: 9999px;
+    border: 2px solid rgb(6 182 212 / 0.7);
+    box-shadow: 0 0 0 1px rgb(79 70 229 / 0.4), 0 0 24px rgb(6 182 212 / 0.35);
+    pointer-events: none;
+    animation: click-ripple 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes click-ripple {
+    from { transform: scale(0.2); opacity: 0.5; }
+    to   { transform: scale(1);   opacity: 0; }
+  }
+  /* button-internal ripple */
+  .btn-ripple {
+    position: absolute;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.35);
+    transform: scale(0);
+    animation: btn-ripple 600ms ease-out forwards;
+    pointer-events: none;
+  }
+  @keyframes btn-ripple {
+    to { transform: scale(2.6); opacity: 0; }
+  }
+
+  /* ---------- Custom cursor ---------- */
+  .has-custom-cursor, .has-custom-cursor * { cursor: none !important; }
+
+  /* ---------- Ambient motion ---------- */
+  .aurora-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.5;
+    animation: aurora-drift 24s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes aurora-drift {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(40px, -30px, 0) scale(1.15); }
+    100% { transform: translate3d(-30px, 25px, 0) scale(0.95); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aurora-blob { animation: none; }
+  }
+
+  /* subtle grid overlay (3% opacity feel) */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  /* nav underline grow (landing) */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 50%; bottom: -4px;
+    width: 100%; height: 1.5px;
+    background: currentColor;
+    transform: translateX(-50%) scaleX(0);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-link:hover::after, .nav-link:focus-visible::after { transform: translateX(-50%) scaleX(1); }
+
+  /* table row accent */
+  .row-accent { position: relative; }
+  .row-accent::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: hsl(var(--primary));
+    transform: scaleY(0);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .row-accent:hover::before, .row-accent:focus-visible::before,
+  .row-accent:focus-within::before { transform: scaleY(1); }
+  .row-accent:hover { background: rgb(255 255 255 / 0.04); }
+
+  /* input focus glow */
+  .input-glow:focus-visible {
+    box-shadow: 0 0 0 2px hsl(var(--ring)), 0 0 0 6px rgb(6 182 212 / 0.18);
+  }
+
+  /* glass chart tooltip */
+  .recharts-default-tooltip {
+    background: rgb(10 14 28 / 0.85) !important;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgb(255 255 255 / 0.12) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.45) !important;
+  }
+  .recharts-tooltip-label, .recharts-tooltip-item { color: #e2e8f0 !important; }
+
+  @keyframes spin-beam { to { --angle: 360deg; } }
+  @keyframes blink { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-muted;
+  }
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.08) 50%, transparent 70%);
+    animation: shimmer 1.6s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

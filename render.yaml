@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: nexora-frontend
+    runtime: node
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_API_URL
+        value: https://nexora-backend-x7dv.onrender.com/api/v1
