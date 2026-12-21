@@ -128,9 +128,6 @@ export default function LoginPage() {
               Don&apos;t have an account?{' '}
               <Link href="/register" className="font-medium text-primary hover:underline">Create one</Link>
             </p>
-            <p className="mt-4 rounded-lg bg-muted/60 px-4 py-2.5 text-center text-xs text-muted-foreground">
-              Demo tip: run <code className="font-mono">npm run seed</code> in <code className="font-mono">backend/</code> for a demo account.
-            </p>
           </CardContent>
         </Card>
       </div>

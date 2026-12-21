@@ -60,8 +60,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onMenuClick={() => setMobileOpen(true)} onSearchFocus={() => setSearchOpen(true)} />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          <div className="mx-auto max-w-[1400px]">{children}</div>
+        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
+          <div className="mx-auto w-full min-w-0 max-w-[1400px]">{children}</div>
         </main>
       </div>
       <GlobalSearch

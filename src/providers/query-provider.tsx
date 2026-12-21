@@ -3,8 +3,6 @@
 import * as React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MotionConfig } from 'framer-motion';
-import { CustomCursor } from '@/components/effects/CustomCursor';
-import { ClickRippleLayer } from '@/components/effects/ClickRipple';
 import { SuccessBurstLayer } from '@/components/effects/SuccessBurst';
 
 const queryClient = new QueryClient({
@@ -26,8 +24,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <MotionConfig reducedMotion="user">
         {children}
-        <CustomCursor />
-        <ClickRippleLayer />
         <SuccessBurstLayer />
       </MotionConfig>
     </QueryClientProvider>

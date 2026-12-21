@@ -30,6 +30,7 @@ describe('LoginPage', () => {
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
     expect(screen.getByLabelText('Password')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /sign in/i })).toBeInTheDocument();
+    expect(screen.queryByText(/demo tip/i)).not.toBeInTheDocument();
   });
 
   it('shows validation error for invalid email', async () => {
